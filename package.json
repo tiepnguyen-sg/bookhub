@@ -1,0 +1,26 @@
+{
+  "name": "bookhub",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "dev:server": "wrangler dev --local",
+    "db:local": "wrangler d1 migrations apply DB --local --force",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "build": "vite build",
+    "test": "node --test tests/*.test.js",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2",
+    "wrangler": "^4.169.0"
+  }
+}
