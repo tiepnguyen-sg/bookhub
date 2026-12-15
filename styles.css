@@ -58,11 +58,19 @@ h2 { font-size: clamp(32px, 3vw, 46px); line-height: 1.18; letter-spacing: -.025
 h3 { font-size: 22px; line-height: 1.25; }
 p { line-height: 1.58; }
 
+.search-wrap { position: relative; z-index: 10; }
 .search-form { display: flex; align-items: center; min-height: 54px; background: var(--white); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .search-symbol { display: grid; place-items: center; padding-left: 16px; color: var(--muted); }
 .search-form input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; padding: 14px 16px; color: var(--ink); }
 .search-form input::placeholder { color: var(--muted); }
 .search-form .button { margin: 4px; min-height: 46px; }
+.search-suggestions { position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 320px; overflow-y: auto; background: var(--white); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 28px rgba(18,28,36,.16); }
+.search-suggestions a { display: flex; justify-content: space-between; gap: 16px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+.search-suggestions a:last-child { border-bottom: 0; }
+.search-suggestions a:hover, .search-suggestions a:focus-visible { background: var(--panel); }
+.search-suggestions strong { font-size: 14px; }
+.search-suggestions span, .search-suggestions p { color: var(--muted); font-size: 13px; }
+.search-suggestions p { margin: 0; padding: 14px 16px; }
 .home-search { padding-top: 30px; }
 .hero { padding-top: 48px; padding-bottom: 72px; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: clamp(40px, 5vw, 84px); }
 .hero h1 { max-width: 680px; margin: 26px 0 25px; }
@@ -285,6 +293,7 @@ button:disabled { opacity: .65; cursor: wait; transform: none !important; }
   .cart-count { min-width: 22px; height: 22px; font-size: 11px; }
   .home-search { padding-top: 25px; }
   .search-form { min-height: 51px; }
+  .search-suggestions a { flex-direction: column; gap: 3px; }
   .home-search .search-submit, .listing-search .search-submit { display: none; }
   .hero { padding-top: 36px; padding-bottom: 50px; }
   .hero h1 { font-size: clamp(42px, 10.7vw, 56px); margin: 23px 0 22px; }

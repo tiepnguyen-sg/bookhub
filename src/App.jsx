@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { books, byId, money } from './data.js';
 import { Icon } from './icons.jsx';
 
@@ -80,12 +80,26 @@ function Footer() {
 
 function SearchForm({ query = '', variant = '', onSearch }) {
   const [value, setValue] = useState(query);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const wrap = useRef(null);
   useEffect(() => setValue(query), [query]);
-  return <form className={`search-form ${variant}`} role="search" onSubmit={event => { event.preventDefault(); onSearch(value.trim()); }}>
-    <span className="search-symbol"><Icon name="search" /></span>
-    <input value={value} onChange={event => setValue(event.target.value)} type="search" placeholder="Search by title, author, or category" aria-label="Search by title, author, or category" />
-    <button type="submit" className="button primary search-submit">Search books</button>
-  </form>;
+  useEffect(() => {
+    const closeOutside = event => { if (!wrap.current?.contains(event.target)) setShowSuggestions(false); };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, []);
+  const term = value.trim().toLowerCase();
+  const suggestions = term ? books.filter(book => `${book.title} ${book.author} ${book.category}`.toLowerCase().includes(term)).slice(0, 5) : [];
+  return <div className="search-wrap" ref={wrap}>
+    <form className={`search-form ${variant}`} role="search" onSubmit={event => { event.preventDefault(); setShowSuggestions(false); onSearch(value.trim()); }}>
+      <span className="search-symbol"><Icon name="search" /></span>
+      <input value={value} onChange={event => { setValue(event.target.value); setShowSuggestions(true); }} onFocus={() => setShowSuggestions(true)} onKeyDown={event => { if (event.key === 'Escape') setShowSuggestions(false); }} type="search" placeholder="Search by title, author, or category" aria-label="Search by title, author, or category" aria-expanded={showSuggestions && !!term} />
+      <button type="submit" className="button primary search-submit">Search books</button>
+    </form>
+    {showSuggestions && term && <div className="search-suggestions" aria-label="Matching books">
+      {suggestions.length ? suggestions.map(book => <a key={book.id} href={`#/book/${book.id}`}><strong>{book.title}</strong><span>{book.author}</span></a>) : <p>No matching books. Press Enter to see all results.</p>}
+    </div>}
+  </div>;
 }
 
 function Home({ onSearch }) {

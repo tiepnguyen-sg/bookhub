@@ -17,11 +17,11 @@ Open http://localhost:8787. The database created by these commands is local to y
 
 ## What works
 
-The site has home, category, book listing, book detail, cart, account, order confirmation, and order history pages. Search matches titles, authors, and categories. The listing also has category and price filters and sorting. Visitors can register, log in, save books to a wishlist, and place a demonstration order. Accounts, sessions, and orders remain in D1 after a redeploy. The cart and wishlist are stored in the visitor's browser.
+The site has home, category, book listing, book detail, cart, account, order confirmation, and order history pages. Search matches titles, authors, and categories and shows matching books while you type. The listing also has category and price filters and sorting. Visitors can register, log in, save books to a wishlist, and place a demonstration order. Accounts, sessions, and orders remain in D1 after a redeploy. The cart and wishlist are stored in the visitor's browser.
 
 ## What is still missing
 
-BookHub does not take payments or arrange delivery. The sixteen book listings are sample data in `src/data.js`, so adding or editing a book still requires a code change. Search does not support ISBN or show suggestions while you type. A new visitor's cart includes two sample books to reflect the original design; these can be removed before placing an order.
+BookHub does not take payments or arrange delivery. The sixteen book listings are sample data in `src/data.js`, so adding or editing a book still requires a code change. Search does not support ISBN. A new visitor's cart includes two sample books to reflect the original design; these can be removed before placing an order.
 
 ## Technologies
 
